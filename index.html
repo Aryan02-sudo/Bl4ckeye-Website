@@ -115,22 +115,34 @@
     <button id="backToTop" title="Naar boven">↑</button>
 
     <script src="script.js"></script>
-    <script>
-        // Kalender configuratie
-        document.addEventListener('DOMContentLoaded', function() {
-            var calendarEl = document.getElementById('calendar');
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
-                locale: 'nl',
-                headerToolbar: { left: 'prev,next', center: 'title', right: '' },
-                events: [
-                    { title: 'BEZET: 21:00-23:00', start: '2026-03-28', color: '#ff4d4d' },
-                    { title: 'BEZET: 20:00-23:00', start: '2026-04-11', color: '#ff4d4d' },
-                    { title: 'BEZET: 16:00-18:00', start: '2026-04-26', color: '#ff4d4d' }
-                ]
-            });
-            calendar.render();
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'nl',
+            
+            // --- DIT ZIJN DE FIXES VOOR DE GROOTTE ---
+            height: 'auto',          // Laat de kalender zijn natuurlijke hoogte pakken
+            expandRows: true,        // Zorgt dat de rijen de beschikbare ruimte vullen
+            stickyHeaderDates: true, // Houdt de dagen (ma, di, etc.) in beeld
+            handleWindowResize: true,
+            
+            headerToolbar: { 
+                left: 'prev,next', 
+                center: 'title', 
+                right: '' 
+            },
+
+            // Jouw events
+            events: [
+                { title: 'BEZET: 21:00-23:00', start: '2026-03-28', color: '#ff4d4d' },
+                { title: 'BEZET: 20:00-23:00', start: '2026-04-11', color: '#ff4d4d' },
+                { title: 'BEZET: 16:00-18:00', start: '2026-04-26', color: '#ff4d4d' }
+            ]
         });
-    </script>
+        calendar.render();
+    });
+</script>
 </body>
 </html>

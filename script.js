@@ -134,14 +134,14 @@ document.getElementById("backToTop").onclick = () => {
 var calendar = new FullCalendar.Calendar(calendarEl, {
     initialView: 'dayGridMonth',
     locale: 'nl',
-    height: 'auto', // Zorgt dat de kalender zijn eigen hoogte bepaalt
-    contentHeight: 450, // Forceert een minimum hoogte
-    aspectRatio: 0.8, // Maakt de cellen meer verticaal op mobiel
+    // Verwijder 'contentHeight' en gebruik 'aspectRatio'
+    handleWindowResize: true,
+    expandRows: true, // Zorgt dat rijen de ruimte opvullen
+    height: 'auto',   // Laat de kalender zijn natuurlijke hoogte pakien
     headerToolbar: { 
         left: 'prev,next', 
         center: 'title', 
         right: '' 
     },
-    // ... je events blijven hetzelfde
+    // ... je events
 });
-

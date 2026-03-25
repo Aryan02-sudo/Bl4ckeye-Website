@@ -312,43 +312,21 @@ section {
     border-radius: 20px;
 }
 
-/* --- EXTRA KALENDER OPTIMALISATIE VOOR MOBIEL --- */
-@media screen and (max-width: 600px) {
-    #calendar-container {
-        padding: 5px; /* Minder witruimte om de kalender */
-        margin: 10px 0;
-    }
-
-    #calendar {
-        font-size: 13px !important; /* Iets grotere tekst voor leesbaarheid */
-        padding: 0;
-        border-radius: 8px;
-    }
-
-    /* Maak de knoppen (prev/next) en titel groter voor dikke vingers */
-    .fc .fc-toolbar-title {
-        font-size: 1.1rem !important;
-    }
-
-    .fc .fc-button {
-        padding: 8px 12px !important;
-    }
-
-    /* Zorg dat de dag-cellen hoger zijn zodat de tekst past */
-    .fc .fc-daygrid-day-frame {
-        min-height: 60px !important; 
-    }
-
-    /* De tekst in de rode balkjes (bezet) groter maken */
-    .fc-event-title {
-        font-size: 10px !important;
-        font-weight: bold;
-        white-space: normal !important; /* Tekst mag afbreken naar volgende regel */
-    }
+/* Forceer de tabel van de kalender om zichtbaar te zijn */
+.fc-daygrid-body, 
+.fc-scrollgrid-sync-table {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 300px; /* Dit zorgt dat de dagen weer verschijnen */
 }
 
-/* De kleur van 'Vandaag' aanpassen */
-.fc .fc-day-today {
-    background-color: rgba(37, 211, 102, 0.2) !important; /* Subtiel WhatsApp groen */
-    border: 1px solid #25D366 !important; /* Een groen randje eromheen */
+/* Zorg dat de rijen niet op 0 pixels blijven staan */
+.fc .fc-daygrid-day {
+    min-height: 60px !important; 
+}
+
+/* Maak de tekst van de dagen (zo, ma, di) zichtbaar */
+.fc-col-header-cell {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 0 !important;
 }
